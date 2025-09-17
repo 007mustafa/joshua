@@ -1,0 +1,316 @@
+/* Gallery Section Styles */
+.art-gallery-section {
+  padding: 80px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #000000, #001a00, #003300);
+  min-height: 180vh;
+}
+
+.gallery-title {
+  font-size: 3rem;
+  margin-bottom: 50px;
+  background: linear-gradient(45deg, #00ff88, #00ffcc, #88ff88);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-family: 'Orbitron', sans-serif;
+  text-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+}
+
+.gallery-box {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.masonry-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 2fr 1fr 1fr;
+  gap: 10px;
+  padding: 0;
+  height: 500px;
+  margin-bottom: 10px; /* Reduced gap between rows */
+}
+
+.masonry-grid-second {
+  margin-top: 10px; /* Reduced gap for second row */
+  grid-template-columns: 1fr 1fr 1fr; /* Modified for second row layout */
+}
+
+.masonry-item {
+  perspective: 1000px;
+  cursor: pointer;
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: 0 0 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.masonry-item:hover {
+  transform: scale(1.02);
+  z-index: 10;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+}
+
+/* FIRST ROW LAYOUT */
+/* Image 1: Large square (Column 1, Row 1-3) */
+.masonry-item.img1 {
+  grid-column: 1;
+  grid-row: 1 / 4;
+}
+
+/* Image 2: Rectangle (Column 2, Row 1) */
+.masonry-item.img2 {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* Image 3: Tall rectangle (Column 3, Row 1-3) */
+.masonry-item.img3 {
+  grid-column: 3;
+  grid-row: 1 / 4;
+}
+
+/* Second img2: Rectangle (Column 2, Row 2-3) */
+.masonry-item.img2-second {
+  grid-column: 2;
+  grid-row: 2 / 4;
+}
+
+/* SECOND ROW LAYOUT - MODIFIED */
+/* Image 1 Row 2: Wide rectangle same as img3 (Column 1, Row 1-3) */
+.masonry-item.img1-row2-wide {
+  grid-column: 1;
+  grid-row: 1 / 4;
+}
+
+/* Image 2 Row 2: Rectangle (Column 2, Row 1) */
+.masonry-item.img2-row2 {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* Image 3 Row 2: Tall rectangle same as img3 (Column 3, Row 1-3) */
+.masonry-item.img3-row2 {
+  grid-column: 3;
+  grid-row: 1 / 4;
+}
+
+/* Second img2 Row 2: Rectangle (Column 2, Row 2-3) */
+.masonry-item.img2-second-row2 {
+  grid-column: 2;
+  grid-row: 2 / 4;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s;
+  transform-style: preserve-3d;
+}
+
+.masonry-item.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+/* FRONT */
+.card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* BACK */
+.card-back {
+  background: linear-gradient(135deg, #001100, #003300, #001a00);
+  color: #00ff88;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  font-family: 'Orbitron', sans-serif;
+  transform: rotateY(180deg);
+  box-shadow: inset 0 0 20px rgba(0, 255, 136, 0.4);
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  border: 2px solid rgba(0, 255, 136, 0.3);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* Size-specific text adjustments */
+.masonry-item.img1 .card-back,
+.masonry-item.img1-row2-wide .card-back {
+  font-size: 1.2rem;
+  padding: 20px;
+  line-height: 1.4;
+}
+
+.masonry-item.img2 .card-back,
+.masonry-item.img2-second .card-back,
+.masonry-item.img2-row2 .card-back,
+.masonry-item.img2-second-row2 .card-back {
+  font-size: 0.9rem;
+  padding: 10px;
+  line-height: 1.3;
+}
+
+.masonry-item.img3 .card-back,
+.masonry-item.img3-row2 .card-back {
+  font-size: 0.7rem;
+  padding: 8px;
+  line-height: 1.2;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .gallery-title {
+    font-size: 2rem;
+    margin-bottom: 30px;
+  }
+  
+  .gallery-box {
+    padding: 0 15px;
+  }
+  
+  .masonry-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 2fr 1fr 1fr;
+    gap: 8px;
+    height: 400px;
+  }
+
+  .masonry-grid-second {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  
+  /* Mobile layout adjustments */
+  .masonry-item.img1,
+  .masonry-item.img1-row2-wide {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  
+  .masonry-item.img2,
+  .masonry-item.img2-row2 {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  
+  .masonry-item.img3,
+  .masonry-item.img3-row2 {
+    grid-column: 3;
+    grid-row: 1 / 4;
+  }
+  
+  .masonry-item.img2-second,
+  .masonry-item.img2-second-row2 {
+    grid-column: 1 / 3;
+    grid-row: 2;
+  }
+  
+  .masonry-item.img1 .card-back,
+  .masonry-item.img1-row2-wide .card-back {
+    font-size: 1rem;
+    padding: 15px;
+  }
+  
+  .masonry-item.img2 .card-back,
+  .masonry-item.img2-second .card-back,
+  .masonry-item.img2-row2 .card-back,
+  .masonry-item.img2-second-row2 .card-back {
+    font-size: 0.8rem;
+    padding: 8px;
+  }
+  
+  .masonry-item.img3 .card-back,
+  .masonry-item.img3-row2 .card-back {
+    font-size: 0.6rem;
+    padding: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .art-gallery-section {
+    padding: 40px 10px;
+  }
+  
+  .gallery-box {
+    padding: 0 10px;
+  }
+  
+  .masonry-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    gap: 6px;
+    height: 350px;
+  }
+
+  .masonry-grid-second {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .masonry-item.img1,
+  .masonry-item.img1-row2-wide {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  
+  .masonry-item.img2,
+  .masonry-item.img2-row2 {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  
+  .masonry-item.img3,
+  .masonry-item.img3-row2 {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  
+  .masonry-item.img2-second,
+  .masonry-item.img2-second-row2 {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  
+  .masonry-item.img1 .card-back,
+  .masonry-item.img1-row2-wide .card-back {
+    font-size: 0.9rem;
+    padding: 12px;
+  }
+  
+  .masonry-item.img2 .card-back,
+  .masonry-item.img2-second .card-back,
+  .masonry-item.img2-row2 .card-back,
+  .masonry-item.img2-second-row2 .card-back {
+    font-size: 0.7rem;
+    padding: 6px;
+  }
+  
+  .masonry-item.img3 .card-back,
+  .masonry-item.img3-row2 .card-back {
+    font-size: 0.6rem;
+    padding: 5px;
+  }
+}
